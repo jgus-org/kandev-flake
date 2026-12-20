@@ -6,15 +6,15 @@ A Nix flake that provides [Kandev](https://github.com/kdlbs/kandev), a platform 
 
 | Attribute                                | Systems                     | What you get                                                                                                                                                                                                         |
 | ---------------------------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages.kandev` (= `packages.default`) | `x86_64-linux`              | `bin/kandev`, the server, with its web frontend embedded, plus `bin/agentctl` and the `agentctl-<os>-<arch>` cross-builds of that same program for `linux/amd64`, `linux/arm64`, `darwin/amd64`, and `darwin/arm64`. |
-| `packages.kandev-web`                    | `x86_64-linux`              | The built frontend on its own, as static files.                                                                                                                                                                      |
-| `packages.kandev-mock-agent`             | `x86_64-linux`              | `bin/mock-agent`, Kandev's test ACP agent.                                                                                                                                                                           |
-| `packages.kandev-source`                 | all three published systems | The pinned upstream source tree, for compiling against Kandev's backend and plugin SDK.                                                                                                                              |
-| `packages.plugin-pack`                   | all three published systems | `bin/plugin-pack`, Kandev's plugin archive packager.                                                                                                                                                                 |
-| `checks.formatting`                      | all three published systems | The formatting check for this flake.                                                                                                                                                                                 |
-| `formatter`                              | all three published systems | The formatter for this flake.                                                                                                                                                                                        |
-| `update-branches` (= `packages.update-branches`) | `x86_64-linux`          | Updates the pinned upstream revision in `pin.nix` and creates an update PR branch.                                                                                                                                   |
-| `update-version` (= `packages.update-version`) | `x86_64-linux`          | Bumps the pinned upstream version and hashes in `pin.nix`.                                                                                                                                                           |
+| `packages.<system>.kandev` (= `packages.<system>.default`) | `x86_64-linux` | `bin/kandev`, the server, with its web frontend embedded, plus `bin/agentctl` and the `agentctl-<os>-<arch>` cross-builds of that same program for `linux/amd64`, `linux/arm64`, `darwin/amd64`, and `darwin/arm64`. |
+| `packages.<system>.kandev-web` | `x86_64-linux` | The built frontend on its own, as static files. |
+| `packages.<system>.kandev-mock-agent` | `x86_64-linux` | `bin/mock-agent`, Kandev's test ACP agent. |
+| `packages.<system>.kandev-source` | all three published systems | The pinned upstream source tree, for compiling against Kandev's backend and plugin SDK. |
+| `packages.<system>.plugin-pack` | all three published systems | `bin/plugin-pack`, Kandev's plugin archive packager. |
+| `checks.<system>.formatting` | all three published systems | The formatting check for this flake. |
+| `formatter.<system>` | all three published systems | The formatter for this flake. |
+| `packages.<system>.update-branches` | `x86_64-linux` | Updates the pinned upstream revision in `pin.nix` and creates an update PR branch. |
+| `packages.<system>.update-version` | `x86_64-linux` | Bumps the pinned upstream version and hashes in `pin.nix`. |
 
 The flake publishes attributes for `x86_64-linux`, `aarch64-linux`, and `aarch64-darwin`. The server, its frontend, and the mock agent are published for `x86_64-linux` only (the server and the mock agent additionally declare `x86_64-linux` as their only supported platform), so the other two systems carry just the source and packager attributes.
 
